@@ -6,7 +6,6 @@ import { Dropdown, DropdownItem, DropdownTitle } from "~/components/ui/Dropdown/
 import { DEFAULT_SETTINGS } from "~/services/constants/settings.js"
 import { isPrefersDarkScheme } from "~/services/utils/index.js"
 
-
 /** Store */
 import { useAppStore } from "~/store/app.store.js"
 import { useAuthStore } from "~/store/auth.store.js"
@@ -70,6 +69,12 @@ const handleChangeTheme = (target) => {
 								<Icon name="youtube" size="14" color="tertiary" />
 							</a>
 						</Flex>
+
+						<a href="https://bakingbad.com/" target="_blank" style="line-height: 12px">
+							<Text size="12" weight="500" color="tertiary"
+								>Created by <Text weight="600" color="secondary">BakingBad</Text></Text
+							>
+						</a>
 					</Flex>
 
 					<Flex wrap="wrap" :class="$style.content">
@@ -135,6 +140,12 @@ const handleChangeTheme = (target) => {
 							<NuxtLink to="https://hubble.celenium.io" target="_blank">
 								<Text size="13" weight="500" color="secondary" :class="$style.link_text">Hubble</Text>
 							</NuxtLink>
+							<NuxtLink to="/terms-of-use" target="_blank">
+								<Text size="13" weight="500" color="secondary" :class="$style.link_text">Terms</Text>
+							</NuxtLink>
+							<NuxtLink to="/privacy-policy" target="_blank">
+								<Text size="13" weight="500" color="secondary" :class="$style.link_text">Privacy</Text>
+							</NuxtLink>
 						</Flex>
 					</Flex>
 				</Flex>
@@ -168,23 +179,6 @@ const handleChangeTheme = (target) => {
 					</Dropdown>
 				</Flex>
 			</Flex>
-		</Flex>
-	</Flex>
-	<Flex justify="center" :class="$style.bottom">
-		<Flex wide align="center" gap="20" justify="between" :class="$style.bottom_container">
-			<Flex align="center" gap="20">
-				<NuxtLink to="/terms-of-use" style="line-height: 12px">
-					<Text size="12" weight="500" color="tertiary">Terms of use</Text>
-				</NuxtLink>
-
-				<NuxtLink to="/privacy-policy" style="line-height: 12px">
-					<Text size="12" weight="500" color="tertiary">Privacy policy</Text>
-				</NuxtLink>
-			</Flex>
-
-			<a href="https://bakingbad.dev/" target="_blank" style="line-height: 12px">
-				<Text size="12" weight="500" color="tertiary">Made by Baking Bad</Text>
-			</a>
 		</Flex>
 	</Flex>
 </template>
@@ -257,18 +251,6 @@ const handleChangeTheme = (target) => {
 
 .logo_name {
 	fill: var(--txt-secondary);
-}
-
-.bottom {
-	background: var(--op-3);
-
-	padding: 12px 0;
-}
-
-.bottom_container {
-	max-width: 1260px;
-
-	padding: 0 20px;
 }
 
 .link_text {
